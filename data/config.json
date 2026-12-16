@@ -1,0 +1,60 @@
+{
+  "siteName": {
+    "en": "Buy Powei a Kopi",
+    "zh": "请 Powei 喝杯 Kopi"
+  },
+  "defaultLanguage": "en",
+
+  "profile": {
+    "name": "Powei",
+    "photo": "assets/profile.svg",
+    "photoAlt": {
+      "en": "Profile photo of Powei",
+      "zh": "Powei 的头像"
+    },
+    "greeting": {
+      "en": "Hi, I'm Powei! ☕",
+      "zh": "嗨，我是 Powei！☕"
+    },
+    "message": {
+      "en": "If my help made your day a little easier, feel free to buy me a virtual kopi. Your appreciation means a lot to me!",
+      "zh": "如果今天有帮到你一点忙，欢迎请我喝杯虚拟 kopi 呀！谢谢你的支持，超暖心的！"
+    },
+    "tagline": {
+      "en": "Singapore · Happy to help",
+      "zh": "新加坡 · 乐于助人"
+    }
+  },
+
+  "tipping": {
+    "currency": "SGD",
+    "defaultAmount": 5,
+    "presetAmounts": [
+      {
+        "amount": 3,
+        "emoji": "☕",
+        "label": { "en": "Kopi C", "zh": "Kopi C（淡奶咖啡）" }
+      },
+      {
+        "amount": 5,
+        "emoji": "☕🍞",
+        "label": { "en": "Kopi + kaya toast", "zh": "Kopi + 咖椰吐司" }
+      },
+      {
+        "amount": 10,
+        "emoji": "☕☕",
+        "label": { "en": "Kopi for two", "zh": "两杯 Kopi" }
+      }
+    ],
+    "allowCustomAmount": true,
+    "customAmount": {
+      "min": 1,
+      "max": 500
+    },
+    "paypal": {
+      "linkTemplate": "https://www.paypal.me/poweicoffee/{amount}{currency}"
+    }
+  },
+
+  "socialLinks": []
+}

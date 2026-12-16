@@ -1,0 +1,45 @@
+{
+  "isSampleData": true,
+  "intro": {
+    "en": "Giving back matters to me. Here are some donations I have made personally to causes I care about, shared for transparency and in the hope that they inspire you too.",
+    "zh": "回馈社会对我来说一直很重要。这里分享我以个人名义捐给关注的公益机构的一点心意，希望能也给你带来一些启发～"
+  },
+  "donations": [
+    {
+      "date": "2026-11-08",
+      "charity": { "en": "Food from the Heart", "zh": "心中有食（Food from the Heart）" },
+      "website": "https://www.foodfromtheheart.sg/",
+      "amount": 100,
+      "currency": "SGD",
+      "receipt": "assets/receipts/sample-receipt.svg",
+      "note": { "en": "Food distribution for families in need.", "zh": "为有需要的家庭提供食物援助。" }
+    },
+    {
+      "date": "2026-06-21",
+      "charity": { "en": "SPCA Singapore", "zh": "新加坡防止虐待动物协会（SPCA）" },
+      "website": "https://spca.org.sg/",
+      "amount": 50,
+      "currency": "SGD",
+      "receipt": "assets/receipts/sample-receipt.svg",
+      "note": { "en": "Animal rescue and welfare.", "zh": "动物救援与福利。" }
+    },
+    {
+      "date": "2026-01-29",
+      "charity": { "en": "Community Chest", "zh": "公益金（Community Chest）" },
+      "website": "https://www.comchest.gov.sg/",
+      "amount": 88,
+      "currency": "SGD",
+      "receipt": "assets/receipts/sample-receipt.svg",
+      "note": { "en": "Chinese New Year giving.", "zh": "农历新年捐款。" }
+    },
+    {
+      "date": "2025-12-12",
+      "charity": { "en": "Singapore Red Cross", "zh": "新加坡红十字会" },
+      "website": "https://www.redcross.sg/",
+      "amount": 120.5,
+      "currency": "SGD",
+      "receipt": null,
+      "note": { "en": "Year-end humanitarian appeal.", "zh": "年终人道主义募捐。" }
+    }
+  ]
+}
