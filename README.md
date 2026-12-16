@@ -1,14 +1,14 @@
 # ☕ Buy Powei a Kopi
 
-A small, static personal appreciation website. People who found my help useful can, if they wish, buy me a virtual kopi through PayPal. A separate **My Giving Journey** page shows charitable donations I have made personally.
+A small, static personal thank-you page. Visitors who want to can buy me a virtual kopi through PayPal.
+
+> **Tips are personal.** Buying me a kopi is entirely voluntary and is a gesture of personal appreciation. It is not a payment for services or a charitable donation. No goods, services or preferential treatment are promised in return. The homepage shows this disclaimer next to the PayPal button. Please keep it if you change the wording.
 
 - Plain HTML5, CSS3 and vanilla JavaScript: no build step, backend or database
 - Runs on GitHub Pages (or any static host)
 - Kopitiam theme in cream, coffee brown and soft green, with light and dark modes
 - English / 中文 language toggle
-- Personal settings and giving history kept in editable JSON files
-
-> **Tips are personal.** Tips are voluntary personal gifts. They are not charitable donations, and they are not collected for, or set aside for, any charity. The site says this on both pages. Please keep these notices if you change the wording.
+- Personal settings kept in one editable JSON file (`data/config.json`)
 
 ---
 
@@ -16,21 +16,18 @@ A small, static personal appreciation website. People who found my help useful c
 
 ```
 .
-├── index.html               Home page: profile and tip picker
-├── giving.html              My Giving Journey: personal donation history
+├── index.html               Home page: profile, tip picker and thank-you message
+├── giving.html              Placeholder: "This page isn't available" (not linked, noindex)
 ├── css/styles.css           Theme, layout, dark mode
 ├── js/
 │   ├── i18n.js              Interface text (English and Chinese)
 │   ├── common.js            Shared: language, theme, formatting, JSON loading
-│   ├── home.js              Tip amounts and PayPal link
-│   └── giving.js            Donation list, totals, year filter, receipt viewer
+│   └── home.js              Profile, tip amounts and PayPal link
 ├── data/
-│   ├── config.json          ← your profile, tip amounts, PayPal link
-│   └── giving.json          ← your donation history
+│   └── config.json          ← your profile, tip amounts and PayPal link
 ├── assets/
-│   ├── profile.svg          Placeholder profile photo (replace)
-│   ├── favicon.svg
-│   └── receipts/            Redacted receipt images
+│   ├── profile.svg          Profile photo
+│   └── favicon.svg
 └── .nojekyll                Tells GitHub Pages to serve files as they are
 ```
 
@@ -38,7 +35,7 @@ A small, static personal appreciation website. People who found my help useful c
 
 ## 1. Run it locally
 
-The pages load their content from `data/*.json` with `fetch()`, and browsers block that for files opened directly (`file://`). Use any local web server instead:
+The pages load `data/config.json` with `fetch()`, and browsers block that for files opened directly (`file://`). Use any local web server instead:
 
 ```bash
 # Python 3
@@ -63,112 +60,61 @@ Then open <http://localhost:8000>.
 | `profile.greeting` / `profile.message` | Homepage heading and message |
 | `profile.tagline` | Short line under the message (leave empty `""` to hide it) |
 | `tipping.currency` | ISO currency code, e.g. `"SGD"` |
-| `tipping.presetAmounts` | List of `{ amount, emoji, label }` buttons |
+| `tipping.presetAmounts` | List of `{ amount, emoji, label }` buttons (currently SGD 5 and SGD 10) |
 | `tipping.defaultAmount` | Which preset is selected on load |
-| `tipping.allowCustomAmount` | `true` or `false` to show or hide the custom amount option |
-| `tipping.customAmount.min` / `.max` | Allowed range for custom amounts |
-| `tipping.paypal.linkTemplate` | Your PayPal link (see below) |
+| `tipping.allowCustomAmount` | `true` shows a custom amount field (currently `false`) |
+| `tipping.customAmount.min` / `.max` | Allowed range when the custom amount is on |
+| `tipping.paypal.linkTemplate` | Your PayPal.me link (see below) |
 | `socialLinks` | Optional footer links: `[{ "label": { "en": "GitHub", "zh": "GitHub" }, "url": "https://github.com/you" }]` |
 
 Every text field takes either a plain string or an `{ "en": "…", "zh": "…" }` object.
 
-Interface text such as button labels and notices is in `js/i18n.js`.
+Interface text, including the thank-you message, is in `js/i18n.js` (`thanksMessage`).
+
+The page description and social preview text are the `<meta name="description">` and `og:*` tags at the top of `index.html`.
 
 ---
 
-## 3. Configure PayPal
+## 3. PayPal
 
-The site never handles money or credentials. It builds a link from a template and sends the visitor to PayPal, where the payment happens.
-
-### Option A: PayPal.me (recommended, supports any amount)
-
-1. Create or find your PayPal.me link at <https://www.paypal.com/paypalme/>. For example, `https://www.paypal.me/powei`.
-2. In `data/config.json`, set:
-
-   ```json
-   "paypal": {
-     "linkTemplate": "https://www.paypal.me/powei/{amount}{currency}"
-   }
-   ```
-
-   `{amount}` becomes the chosen amount (e.g. `5` or `7.50`) and `{currency}` becomes `tipping.currency`. Choosing SGD 5 therefore opens `https://www.paypal.me/powei/5SGD`, with the amount already filled in.
-
-### Option B: A PayPal payment link without an amount
-
-Any `https://www.paypal.com/...` or `https://www.paypal.me/...` link works. If the template has no `{amount}`, visitors enter the amount on PayPal.
-
-### PayPal notes
-
-- **SGD** is a currency PayPal supports. Whether a particular amount or currency is accepted, and which fees apply, depends on your PayPal account and the sender's. Check your account settings, and test a small payment yourself before sharing the site.
-- Custom amounts are limited to `customAmount.min` and `customAmount.max`, with at most 2 decimal places.
-- Don't use PayPal's *Donate* button. It is meant for charities and would suggest that tips are charitable donations.
-- **Never put secrets in this repository.** It is public on GitHub Pages. A PayPal.me username is meant to be public, but API client secrets, passwords and access tokens are not. This site needs none of them.
-- To protect visitors, the site only builds links that start with `https://www.paypal.me/`, `https://paypal.me/` or `https://www.paypal.com/`. If the template points anywhere else, the pay button stays disabled.
-- Until you replace `YOUR_PAYPAL_USERNAME`, the home page shows a "Site owner: PayPal link has not been set up" notice.
-
----
-
-## 4. Update your giving history in `data/giving.json`
+The site never handles money or credentials. It builds a PayPal.me link and sends the visitor to PayPal, where the payment happens.
 
 ```json
-{
-  "isSampleData": false,
-  "intro": { "en": "…", "zh": "…" },
-  "donations": [
-    {
-      "date": "2026-11-08",
-      "charity": { "en": "Food from the Heart", "zh": "心中有食" },
-      "website": "https://www.foodfromtheheart.sg/",
-      "amount": 100,
-      "currency": "SGD",
-      "receipt": "assets/receipts/2026-11-08-food-from-the-heart.jpg",
-      "note": { "en": "Food distribution for families in need.", "zh": "为有需要的家庭提供食物援助。" }
-    }
-  ]
+"paypal": {
+  "linkTemplate": "https://www.paypal.me/<username>/{amount}{currency}"
 }
 ```
 
-- `date` must be `YYYY-MM-DD`. Donations are sorted newest first automatically.
-- `website` should be the charity's **official** site (only `https://` or `http://` links are shown).
-- `receipt` can be an image (`.jpg`, `.png`, `.webp`, `.svg`), which opens in a viewer on the page, or a `.pdf`, which opens in a new tab. Use `null` if there is no receipt.
-- Totals are added up separately for each currency. A year filter appears once donations span more than one year.
-- **Set `"isSampleData": false`** once you have entered your own records. This hides the "Sample data" banner.
+`{amount}` becomes the chosen amount and `{currency}` becomes `tipping.currency`. Choosing SGD 5 therefore opens `https://www.paypal.me/<username>/5SGD`, with the amount already filled in.
 
-The shipped entries and `assets/receipts/sample-receipt.svg` are **placeholders only**. Replace them with your real records before publishing.
+- Only links that start with `https://www.paypal.me/`, `https://paypal.me/` or `https://www.paypal.com/` are used. If the template points anywhere else, the pay button stays disabled.
+- A PayPal.me username is public by design. **Never** put passwords, API keys or client secrets in this repository. The site needs none of them.
+- Don't use PayPal's *Donate* button. It is meant for charities and would suggest that tips are charitable donations.
+- Test a small payment yourself after each change to the link.
 
-### Redacting receipts: do this before uploading
+### Turning payments off
 
-Everything you put in the repository is public, including its history.
+Delete the `tip-card` section from `index.html`. Or, to hide it without deleting it, add `hidden` to its opening `<section>` tag.
 
-- Black out your NRIC/FIN, home address, phone number, email, and full receipt or transaction numbers.
-- Use solid boxes drawn in an image editor. Blur or pixelation can sometimes be reversed.
-- Export a **new** image (a screenshot of the redacted version works). This leaves no hidden layers and removes EXIF metadata such as GPS location.
-- For PDFs, use a tool with true redaction (for example Acrobat's *Redact* tool), not black shapes drawn on top.
-- If you ever commit an unredacted file by mistake, deleting it is not enough because it stays in the git history. Rewrite the history or recreate the repository.
+---
+
+## 4. The Giving Journey page (hidden)
+
+`giving.html` currently shows "This page isn't available", isn't linked from the site, and is marked `noindex`. The page code and your Giving Journey intro are in git history (commit `a2605d0`) if you want to bring it back. Only ever add real, redacted records.
 
 ---
 
 ## 5. Deploy to GitHub Pages
 
-1. Create a new repository on GitHub, e.g. `buy-powei-a-kopi`.
-2. Push this folder:
+1. On GitHub, go to the repository's **Settings → Pages**.
+2. Under **Build and deployment**, choose **Source: Deploy from a branch**, **Branch: `main`**, folder **`/ (root)`**, then **Save**.
+3. After a minute or so the site is live at `https://<your-username>.github.io/<repository>/`.
 
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial site"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/buy-powei-a-kopi.git
-   git push -u origin main
-   ```
+All paths are relative, so the site works under a project sub-path or at a custom domain without changes.
 
-3. On GitHub, go to **Settings → Pages**.
-4. Under **Build and deployment**, choose **Source: Deploy from a branch**, **Branch: `main`**, folder **`/ (root)`**, then **Save**.
-5. After a minute or so the site is live at `https://<your-username>.github.io/buy-powei-a-kopi/`.
+To update the site later, commit and push. GitHub Pages redeploys automatically.
 
-All paths are relative, so the site works under a project sub-path or at a custom domain without changes. For a custom domain, add it under **Settings → Pages → Custom domain** and turn on **Enforce HTTPS**.
-
-To update the site later, edit the JSON files, then commit and push. GitHub Pages redeploys automatically.
+**Everything in the repository is public, including its history.** Never commit passwords, API keys, or personal documents.
 
 ---
 
@@ -176,9 +122,5 @@ To update the site later, edit the JSON files, then commit and push. GitHub Page
 
 - **Language:** toggle in the header. The choice is saved in `localStorage`.
 - **Dark mode:** follows the system setting by default. The 🌙 / ☀️ button overrides it, and the choice is saved.
-- **Accessibility:** semantic HTML, skip link, keyboard-operable amount picker (radio buttons), visible focus, screen-reader labels, and respect for reduced-motion settings.
+- **Accessibility:** semantic HTML, skip link, visible focus, screen-reader labels, and respect for reduced-motion settings.
 - **Safety:** all JSON content is inserted as text, never as HTML. Only `http(s)` and relative URLs from the JSON are used. External links use `rel="noopener noreferrer"`.
-
-## Browser support
-
-Current versions of Chrome, Edge, Firefox and Safari, on desktop and mobile. The receipt viewer uses `<dialog>`. Older browsers without it open the receipt in a new tab instead.

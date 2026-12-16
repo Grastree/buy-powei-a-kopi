@@ -17,8 +17,8 @@
       "zh": "嗨，我是 Powei！☕"
     },
     "message": {
-      "en": "If my help made your day a little easier, feel free to buy me a virtual kopi. Your appreciation means a lot to me!",
-      "zh": "如果今天有帮到你一点忙，欢迎请我喝杯虚拟 kopi 呀！谢谢你的支持，超暖心的！"
+      "en": "If my help made your day a little easier, that makes me happy too. If you'd like to say thanks with a kopi, I'd truly appreciate it, but it's never expected.",
+      "zh": "如果今天有帮到你一点忙，我也很开心！想请我喝杯 kopi 表达谢意的话，我会很感激，但完全不必有压力。"
     },
     "tagline": {
       "en": "Singapore · Happy to help",
@@ -31,11 +31,6 @@
     "defaultAmount": 5,
     "presetAmounts": [
       {
-        "amount": 3,
-        "emoji": "☕",
-        "label": { "en": "Kopi C", "zh": "Kopi C（淡奶咖啡）" }
-      },
-      {
         "amount": 5,
         "emoji": "☕🍞",
         "label": { "en": "Kopi + kaya toast", "zh": "Kopi + 咖椰吐司" }
@@ -46,7 +41,7 @@
         "label": { "en": "Kopi for two", "zh": "两杯 Kopi" }
       }
     ],
-    "allowCustomAmount": true,
+    "allowCustomAmount": false,
     "customAmount": {
       "min": 1,
       "max": 500

@@ -59,7 +59,7 @@
       nodes.push(amountOption("amount-custom", "custom", app.tr("customEmoji"), app.tr("customLabel"), app.tr("customSub"), selection.custom));
     }
     grid.replaceChildren.apply(grid, nodes);
-    grid.classList.toggle("amount-grid-3", nodes.length === 3);
+    grid.setAttribute("data-count", String(nodes.length));
 
     var limits = customLimits();
     document.getElementById("custom-label").textContent = app.tr("customAmountLabel", { currency: tip.currency });

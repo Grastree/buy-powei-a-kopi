@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My Giving Journey · Buy Powei a Kopi</title>
-  <meta name="description" content="Personal charitable donations made by Powei, shared for transparency.">
+  <title>Page not available · Buy Powei a Kopi</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="This page is not available.">
   <meta name="theme-color" content="#f6eedf">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
@@ -19,7 +20,7 @@
     })();
   </script>
 </head>
-<body data-page="giving" data-title-key="givingTitle">
+<body data-page="unavailable" data-title-key="unavailableTitle">
   <a class="skip-link" href="#main" data-i18n="skipToContent">Skip to content</a>
   <div class="tile-band" aria-hidden="true"></div>
 
@@ -29,10 +30,6 @@
         <span class="brand-mark" aria-hidden="true">☕</span>
         <span data-site-name>Buy Powei a Kopi</span>
       </a>
-      <nav class="site-nav" data-i18n-aria-label="navLabel" aria-label="Main">
-        <a href="index.html" data-i18n="navHome">Home</a>
-        <a href="giving.html" aria-current="page" data-i18n="navGiving">My Giving Journey</a>
-      </nav>
       <div class="header-actions">
         <button id="lang-toggle" class="icon-btn lang-btn" type="button"
                 data-i18n="langToggleText" data-i18n-aria-label="langToggleLabel">中文</button>
@@ -41,46 +38,14 @@
     </div>
   </header>
 
-  <main id="main" class="container" aria-busy="true" tabindex="-1">
-    <section class="page-intro">
-      <h1><span aria-hidden="true">🌱 </span><span data-i18n="givingTitle">My Giving Journey</span></h1>
-      <p id="giving-intro" class="intro"></p>
+  <main id="main" class="container narrow" tabindex="-1">
+    <section class="card thanks-card">
+      <span class="thanks-cup" aria-hidden="true">☕</span>
+      <h1 class="unavailable-title" data-i18n="unavailableTitle">This page isn't available</h1>
+      <p data-i18n="unavailableText">There's nothing to see here right now.</p>
+      <a class="btn btn-primary" href="index.html" data-i18n="backHome">Back to the homepage</a>
     </section>
-
-    <aside class="card separation-note" aria-labelledby="separation-title">
-      <h2 id="separation-title" data-i18n="givingDisclaimerTitle">Kept separate from tips</h2>
-      <p data-i18n="givingDisclaimer"></p>
-    </aside>
-
-    <p id="sample-banner" class="notice notice-warn" role="note" hidden data-i18n="sampleBanner"></p>
-
-    <div class="giving-toolbar">
-      <dl id="stats" class="stats"></dl>
-      <div id="filter-wrap" class="filter" hidden>
-        <label for="year-filter" data-i18n="filterYear">Year</label>
-        <select id="year-filter"></select>
-      </div>
-    </div>
-
-    <ol id="donation-list" class="donation-list"></ol>
-    <p id="empty-state" class="card empty-state" hidden data-i18n="emptyState"></p>
-
-    <p class="hint center redaction-note" data-i18n="receiptRedacted"></p>
   </main>
-
-  <dialog id="receipt-dialog" class="receipt-dialog" aria-labelledby="receipt-title">
-    <div class="dialog-head">
-      <h2 id="receipt-title"></h2>
-      <button id="receipt-close" class="icon-btn" type="button" data-i18n-aria-label="close" aria-label="Close">✕</button>
-    </div>
-    <div class="dialog-body">
-      <img id="receipt-img" alt="">
-    </div>
-    <div class="dialog-foot">
-      <span class="hint" data-i18n="receiptRedacted"></span>
-      <a id="receipt-open" href="#" target="_blank" rel="noopener noreferrer" data-i18n="openReceipt">Open in new tab</a>
-    </div>
-  </dialog>
 
   <footer class="site-footer">
     <div class="container footer-inner">
@@ -91,6 +56,9 @@
 
   <script src="js/i18n.js"></script>
   <script src="js/common.js"></script>
-  <script src="js/giving.js"></script>
+  <script>
+    /* Site name only; the page itself is static. */
+    KopiApp.loadJSON("data/config.json").then(KopiApp.init).catch(function () {});
+  </script>
 </body>
 </html>

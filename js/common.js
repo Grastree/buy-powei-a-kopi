@@ -68,19 +68,6 @@
     }
   }
 
-  // Parse "YYYY-MM-DD" as a local date so it never shifts by a day.
-  function parseDate(iso) {
-    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
-    if (!m) return null;
-    return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
-  }
-
-  function formatDate(iso) {
-    var d = parseDate(iso);
-    if (!d) return iso || "";
-    return new Intl.DateTimeFormat(locale(), { year: "numeric", month: "long", day: "numeric" }).format(d);
-  }
-
   /* ---------- DOM ---------- */
 
   // Small element builder. Text is always set with textContent (never HTML).
@@ -239,12 +226,9 @@
     el: el,
     safeUrl: safeUrl,
     formatMoney: formatMoney,
-    formatDate: formatDate,
-    parseDate: parseDate,
     loadJSON: loadJSON,
     showLoadError: showLoadError,
-    init: init,
-    get lang() { return state.lang; }
+    init: init
   };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

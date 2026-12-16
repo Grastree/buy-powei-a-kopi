@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Buy Powei a Kopi</title>
-  <meta name="description" content="If Powei's help made your day a little easier, you can say thanks by buying a virtual kopi.">
+  <meta name="description" content="A personal thank-you page from Powei. Thanks for stopping by. A thank-you is always enough.">
   <meta name="theme-color" content="#f6eedf">
   <meta property="og:title" content="Buy Powei a Kopi">
-  <meta property="og:description" content="Say thanks with a virtual kopi ☕">
+  <meta property="og:description" content="Thanks for stopping by. A thank-you is always enough. ☕">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
@@ -33,10 +33,6 @@
         <span class="brand-mark" aria-hidden="true">☕</span>
         <span data-site-name>Buy Powei a Kopi</span>
       </a>
-      <nav class="site-nav" data-i18n-aria-label="navLabel" aria-label="Main">
-        <a href="index.html" aria-current="page" data-i18n="navHome">Home</a>
-        <a href="giving.html" data-i18n="navGiving">My Giving Journey</a>
-      </nav>
       <div class="header-actions">
         <button id="lang-toggle" class="icon-btn lang-btn" type="button"
                 data-i18n="langToggleText" data-i18n-aria-label="langToggleLabel">中文</button>
@@ -45,56 +41,50 @@
     </div>
   </header>
 
-  <main id="main" class="container" aria-busy="true" tabindex="-1">
-    <div class="home-grid">
+  <main id="main" class="container narrow" aria-busy="true" tabindex="-1">
+    <section class="card profile-card" aria-labelledby="greeting">
+      <div class="avatar-ring">
+        <img id="profile-photo" class="avatar" src="assets/profile.svg" alt="" width="160" height="160" hidden>
+      </div>
+      <h1 id="greeting" class="greeting"><span data-i18n="loading">Brewing…</span></h1>
+      <p id="intro" class="intro"></p>
+      <p id="tagline" class="tagline" hidden></p>
+    </section>
 
-      <section class="card profile-card" aria-labelledby="greeting">
-        <div class="avatar-ring">
-          <img id="profile-photo" class="avatar" src="assets/profile.svg" alt="" width="160" height="160" hidden>
-        </div>
-        <h1 id="greeting" class="greeting"><span data-i18n="loading">Brewing…</span></h1>
-        <p id="intro" class="intro"></p>
-        <p id="tagline" class="tagline" hidden></p>
-      </section>
+    <section class="card tip-card" aria-labelledby="tip-heading">
+      <h2 id="tip-heading" data-i18n="tipHeading">Buy me a virtual kopi</h2>
+      <p class="muted" data-i18n="tipSubheading">Pick an amount. Every cup is appreciated!</p>
 
-      <section class="card tip-card" aria-labelledby="tip-heading">
-        <h2 id="tip-heading" data-i18n="tipHeading">Buy me a virtual kopi</h2>
-        <p class="muted" data-i18n="tipSubheading">Pick an amount. Every cup is appreciated!</p>
+      <p id="config-notice" class="notice notice-warn" role="status" hidden data-i18n="configNotice"></p>
 
-        <p id="config-notice" class="notice notice-warn" role="status" hidden data-i18n="configNotice"></p>
+      <fieldset class="amount-fieldset">
+        <legend class="visually-hidden" data-i18n="amountLegend">Choose an amount</legend>
+        <div id="amount-grid" class="amount-grid"></div>
+      </fieldset>
 
-        <fieldset class="amount-fieldset">
-          <legend class="visually-hidden" data-i18n="amountLegend">Choose an amount</legend>
-          <div id="amount-grid" class="amount-grid"></div>
-        </fieldset>
+      <div id="custom-wrap" class="custom-wrap" hidden>
+        <label id="custom-label" for="custom-amount">Your amount</label>
+        <input id="custom-amount" type="text" inputmode="decimal" autocomplete="off"
+               placeholder="8.00" aria-describedby="custom-hint custom-error">
+        <p id="custom-hint" class="hint"></p>
+        <p id="custom-error" class="field-error" aria-live="polite"></p>
+      </div>
 
-        <div id="custom-wrap" class="custom-wrap" hidden>
-          <label id="custom-label" for="custom-amount">Your amount</label>
-          <div class="input-prefix">
-            <input id="custom-amount" type="text" inputmode="decimal" autocomplete="off"
-                   placeholder="8.00" aria-describedby="custom-hint custom-error">
-          </div>
-          <p id="custom-hint" class="hint"></p>
-          <p id="custom-error" class="field-error" aria-live="polite"></p>
-        </div>
+      <a id="pay-btn" class="btn btn-primary btn-pay" target="_blank" rel="noopener noreferrer" aria-disabled="true">
+        <span id="pay-btn-label">Send with PayPal</span>
+        <span class="visually-hidden" data-i18n="opensNewTab">(opens in a new tab)</span>
+      </a>
+      <p class="hint center" data-i18n="payNote"></p>
 
-        <a id="pay-btn" class="btn btn-primary btn-pay" target="_blank" rel="noopener noreferrer" aria-disabled="true">
-          <span id="pay-btn-label">Send with PayPal</span>
-          <span class="visually-hidden" data-i18n="opensNewTab">(opens in a new tab)</span>
-        </a>
-        <p class="hint center" data-i18n="payNote"></p>
+      <aside class="disclaimer" aria-labelledby="disclaimer-title">
+        <h3 id="disclaimer-title" data-i18n="disclaimerTitle">Please note</h3>
+        <p data-i18n="disclaimer"></p>
+      </aside>
+    </section>
 
-        <aside class="disclaimer" aria-labelledby="disclaimer-title">
-          <h3 id="disclaimer-title" data-i18n="disclaimerTitle">Please note</h3>
-          <p data-i18n="disclaimer"></p>
-        </aside>
-      </section>
-
-    </div>
-
-    <section class="card teaser">
-      <span class="teaser-icon" aria-hidden="true">🌱</span>
-      <p><span data-i18n="givingTeaser"></span> <a href="giving.html" data-i18n="givingTeaserLink"></a></p>
+    <section class="card thanks-card" aria-labelledby="thanks-message">
+      <span class="thanks-cup" aria-hidden="true">☕</span>
+      <p id="thanks-message" class="thanks-message" data-i18n="thanksMessage">Thanks for stopping by. A thank-you is always enough. ☕</p>
     </section>
   </main>
 
